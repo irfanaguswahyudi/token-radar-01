@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what their launch would be worth — and how to farm each one.</p>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+</header>
+
+<section class="model card">
+  <h2>How the ranking is made</h2>
+  <p id="model-text"></p>
+  <p class="fine">A protocol “records no token” when DefiLlama’s record carries neither a CoinGecko id nor a symbol for it. That is the record speaking, not proof: a protocol may have a token its record does not carry, and this board never claims otherwise. Protocols whose token already trades are not ranked here at all — they sit in the live set below, at the market’s own value.</p>
+</section>
+
+<nav class="controls card" aria-label="Board controls">
+  <label>Search
+    <input type="search" id="q" placeholder="Name or slug…">
+  </label>
+  <label>Admission
+    <select id="f-adm">
+      <option value="">All 200 rows</option>
+      <option value="watchlist">Watchlist (40)</option>
+      <option value="strict">Early — strict rule</option>
+      <option value="relaxed">Early — relaxed fill</option>
+    </select>
+  </label>
+  <label>Sector
+    <select id="f-cat"><option value="">All sectors</option></select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Rank</option>
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="age">Age</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+  <button type="button" id="dir" aria-label="Reverse sort order">↓ Desc</button>
+  <span class="count" id="count"></span>
+</nav>
+
+<main>
+  <section class="card board-card">
+    <table class="board">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Sector</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th>Admission</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those controls. Loosen the search or a filter.</p>
+  </section>
+
+  <section class="card detail" id="detail" hidden></section>
+
+  <section class="card live">
+    <h2>Already trading — set aside, not ranked</h2>
+    <p class="fine" id="live-note"></p>
+    <table class="board live-table">
+      <thead>
+        <tr><th>Protocol</th><th>Symbol</th><th>Sector</th><th class="num">TVL</th><th class="num">Market value</th></tr>
+      </thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Built from the sealed DefiLlama snapshot alone: no live prices, no hand-kept list of names. Implied values are this radar’s own claim about a launch that has not happened, not a prediction that one will.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
